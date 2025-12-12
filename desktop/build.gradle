@@ -1,0 +1,21 @@
+apply plugin: "kotlin"
+apply plugin: "application"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+mainClassName = "com.mygdx.game.desktop.DesktopLauncher"
+
+sourceSets {
+    main.java.srcDirs = ['src/main/kotlin', 'src/main/java']
+    main.resources.srcDirs = ['../android/assets']
+}
+
+dependencies {
+    implementation project(":core")
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+}
